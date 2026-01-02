@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Recommender - Find Your Next Favorite Movie</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Movie Recommender</h1>
+        
+        <div class="search-container">
+            <form method="POST" action="{{ url_for('recommend') }}">
+                <div class="input-wrapper">
+                    <input type="text" 
+                           name="movie_title" 
+                           id="movie_title" 
+                           list="movies" 
+                           placeholder="Enter a movie title..." 
+                           required
+                           autocomplete="off">
+                    <datalist id="movies">
+                        {% for movie in movies %}
+                        <option value="{{ movie }}">
+                        {% endfor %}
+                    </datalist>
+                </div>
+                <button type="submit">Get Recommendations</button>
+            </form>
+        </div>
+
+        {% if recommendations %}
+        <div class="recommendations">
+            <div class="movie-grid">
+                {% for movie in recommendations %}
+                <div class="movie-card">
+                    <div class="movie-card-content">
+                        <h3>{{ movie.title }}</h3>
+                        <p class="genres">{{ movie.genres }}</p>
+                        <p class="similarity">{{ "%.0f"|format(movie.similarity_score * 100) }}% Match</p>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        {% if error %}
+        <div class="error">
+            <p>{{ error }}</p>
+        </div>
+        {% endif %}
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html> 
